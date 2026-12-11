@@ -3,506 +3,677 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KRILLION: DIGITAL ABYSS (AI Judge Edition)</title>
+  <title>WAYBACK ABYSS — Internet Time-Machine Trivia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-top: #041e3a;
-      --bg-bottom: #01040a;
-      --panel: rgba(5, 18, 36, 0.88);
-      --border: #1e90ff;
-      --accent: #00f5d4;
-      --gold: #ffd166;
-      --danger: #ff4d6d;
-      --text: #e0fbfc;
-      --muted: #8ecae6;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* ============================================================
+       ERA 0: LANDING / Y2K INTERNET EXPLORER DESKTOP
+    ============================================================ */
     body {
-      font-family: 'Space Grotesk', sans-serif;
-      color: var(--text);
       min-height: 100vh;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       display: flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      align-items: center;
       padding: 16px;
-      overflow-x: hidden;
+      transition: background 0.6s ease, color 0.4s ease;
+      font-family: 'Inter', sans-serif;
+      background: #008080;
     }
 
-    .pixel { font-family: 'Press Start 2P', monospace; }
-
-    .container {
-      width: 100%;
-      max-width: 720px;
-      background: var(--panel);
-      border: 3px solid var(--border);
+    /* ============================================================
+       DYNAMIC ERA THEMES (SHIFT AS DEPTH INCREASES)
+    ============================================================ */
+    /* ERA 1: 0m - 749m | 2020s Surface Feed */
+    body.era-2020s {
+      background: radial-gradient(circle at top, #1e1b4b 0%, #090d16 100%);
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+    }
+    body.era-2020s .browser-shell {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+    body.era-2020s .title-bar {
+      background: linear-gradient(90deg, #4f46e5, #ec4899);
+      color: #fff;
+      border-radius: 17px 17px 0 0;
+    }
+    body.era-2020s .address-bar {
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      color: #94a3b8;
+    }
+    body.era-2020s .url-box {
+      background: #1e293b;
+      color: #38bdf8;
+      border-radius: 20px;
+      border: 1px solid #334155;
+    }
+    body.era-2020s .prompt-card {
+      background: #1e293b;
+      border: 1px solid #334155;
       border-radius: 14px;
-      box-shadow: 0 0 40px rgba(0, 245, 212, 0.15);
-      padding: 24px;
-      position: relative;
+    }
+    body.era-2020s .btn-primary {
+      background: linear-gradient(90deg, #6366f1, #ec4899);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
     }
 
-    header {
+    /* ERA 2: 750m - 1,749m | 2015 Web 2.0 / Vine & Twitter Era */
+    body.era-2010s {
+      background: #e6ecf0;
+      color: #14171a;
+      font-family: 'Inter', sans-serif;
+    }
+    body.era-2010s .browser-shell {
+      background: #ffffff;
+      border: 2px solid #1da1f2;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(29, 161, 242, 0.2);
+    }
+    body.era-2010s .title-bar {
+      background: #1da1f2;
+      color: #ffffff;
+      border-radius: 5px 5px 0 0;
+    }
+    body.era-2010s .address-bar {
+      background: #f5f8fa;
+      border-bottom: 1px solid #ccd6dd;
+      color: #657786;
+    }
+    body.era-2010s .url-box {
+      background: #ffffff;
+      color: #00b489;
+      border: 1px solid #ccd6dd;
+      border-radius: 4px;
+    }
+    body.era-2010s .prompt-card {
+      background: #f5f8fa;
+      border: 1px solid #e1e8ed;
+      border-radius: 8px;
+    }
+    body.era-2010s .stat-pill {
+      background: #e8f5fd;
+      color: #1da1f2;
+      border: 1px solid #1da1f2;
+    }
+    body.era-2010s .btn-primary {
+      background: #00b489;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+    body.era-2010s input[type="text"] {
+      background: #ffffff;
+      color: #14171a;
+      border: 2px solid #1da1f2;
+    }
+
+    /* ERA 3: 1,750m - 2,999m | 2005 Windows XP Luna / IE6 Era */
+    body.era-xp, body.era-landing {
+      background: linear-gradient(180deg, #245edb 0%, #3a77eb 60%, #3d9a3d 61%, #267326 100%);
+      color: #000000;
+      font-family: Tahoma, 'Inter', sans-serif;
+    }
+    body.era-xp .browser-shell, body.era-landing .browser-shell {
+      background: #ece9d8;
+      border: 3px solid #0054e3;
+      border-radius: 8px 8px 0 0;
+      box-shadow: 4px 6px 20px rgba(0, 0, 0, 0.55);
+    }
+    body.era-xp .title-bar, body.era-landing .title-bar {
+      background: linear-gradient(180deg, #0997ff 0%, #0053ee 8%, #0050ee 40%, #06f 88%, #003dd7 100%);
+      color: #ffffff;
+      text-shadow: 1px 1px 1px #000;
+      border-radius: 4px 4px 0 0;
+    }
+    body.era-xp .address-bar, body.era-landing .address-bar {
+      background: #ece9d8;
+      border-bottom: 2px solid #aca899;
+      color: #000;
+    }
+    body.era-xp .url-box, body.era-landing .url-box {
+      background: #ffffff;
+      color: #000080;
+      border: 2px inset #7f9db9;
+      border-radius: 0;
+    }
+    body.era-xp .prompt-card, body.era-landing .prompt-card {
+      background: #ffffff;
+      border: 2px inset #aca899;
+      border-radius: 0;
+    }
+    body.era-xp .stat-pill, body.era-landing .stat-pill {
+      background: #ffffff;
+      color: #003399;
+      border: 1px solid #7f9db9;
+      border-radius: 0;
+    }
+    body.era-xp .btn-primary, body.era-landing .btn-primary {
+      background: linear-gradient(180deg, #ffffff 0%, #ece9d8 85%, #d6d2c2 100%);
+      color: #000000;
+      border: 2px outset #ffffff;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    body.era-xp input[type="text"], body.era-landing input[type="text"] {
+      background: #ffffff;
+      color: #000;
+      border: 2px inset #7f9db9;
+      border-radius: 0;
+    }
+
+    /* ERA 4: 3,000m - 4,499m | 1997 Windows 95 / Geocities Web 1.0 */
+    body.era-90s {
+      background: #008080;
+      color: #000000;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    body.era-90s .browser-shell {
+      background: #c0c0c0;
+      border: 3px outset #ffffff;
+      border-radius: 0;
+      box-shadow: 6px 6px 0px #000000;
+    }
+    body.era-90s .title-bar {
+      background: #000080;
+      color: #ffffff;
+      border-radius: 0;
+      font-family: Tahoma, sans-serif;
+    }
+    body.era-90s .address-bar {
+      background: #c0c0c0;
+      border-bottom: 2px groove #ffffff;
+      color: #000000;
+    }
+    body.era-90s .url-box {
+      background: #ffffff;
+      color: #000000;
+      border: 2px inset #808080;
+      border-radius: 0;
+      font-family: 'Courier New', monospace;
+    }
+    body.era-90s .prompt-card {
+      background: #ffffcc;
+      border: 2px inset #808080;
+      border-radius: 0;
+    }
+    body.era-90s .stat-pill {
+      background: #c0c0c0;
+      color: #000080;
+      border: 2px inset #808080;
+      border-radius: 0;
+    }
+    body.era-90s .btn-primary {
+      background: #c0c0c0;
+      color: #000000;
+      border: 3px outset #ffffff;
+      border-radius: 0;
+      font-weight: bold;
+    }
+    body.era-90s input[type="text"] {
+      background: #ffffff;
+      color: #000000;
+      border: 2px inset #808080;
+      border-radius: 0;
+    }
+
+    /* ERA 5: 4,500m+ | 1989 THE DIGITAL VOID / CRT TERMINAL */
+    body.era-void {
+      background: #000000;
+      color: #00ff66;
+      font-family: 'VT323', monospace;
+      letter-spacing: 0.5px;
+    }
+    body.era-void::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 255, 102, 0.04) 0px,
+        rgba(0, 255, 102, 0.04) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 999;
+    }
+    body.era-void .browser-shell {
+      background: #030a06;
+      border: 2px solid #00ff66;
+      border-radius: 0;
+      box-shadow: 0 0 35px rgba(0, 255, 102, 0.25), inset 0 0 20px rgba(0, 255, 102, 0.08);
+    }
+    body.era-void .title-bar {
+      background: #00ff66;
+      color: #000000;
+      border-radius: 0;
+    }
+    body.era-void .address-bar {
+      background: #030a06;
+      border-bottom: 1px solid #00ff66;
+      color: #00ff66;
+    }
+    body.era-void .url-box {
+      background: #000000;
+      color: #00ff66;
+      border: 1px solid #00ff66;
+      border-radius: 0;
+    }
+    body.era-void .prompt-card {
+      background: #000000;
+      border: 1px dashed #00ff66;
+      border-radius: 0;
+    }
+    body.era-void .stat-pill {
+      background: #000000;
+      color: #00ff66;
+      border: 1px solid #00ff66;
+      border-radius: 0;
+    }
+    body.era-void .btn-primary {
+      background: #00ff66;
+      color: #000000;
+      border: 2px solid #00ff66;
+      border-radius: 0;
+      font-weight: bold;
+    }
+    body.era-void input[type="text"] {
+      background: #000000;
+      color: #00ff66;
+      border: 1px solid #00ff66;
+      border-radius: 0;
+    }
+
+    /* ============================================================
+       SHARED STRUCTURAL LAYOUT
+    ============================================================ */
+    .browser-shell {
+      width: 100%;
+      max-width: 780px;
+      overflow: hidden;
+      transition: all 0.45s ease;
+    }
+
+    .title-bar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      border-bottom: 2px solid rgba(30, 144, 255, 0.35);
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-    }
-
-    h1 {
-      font-size: 1rem;
-      color: var(--accent);
-      text-shadow: 0 0 10px rgba(0, 245, 212, 0.5);
-      line-height: 1.5;
-    }
-
-    .stats {
-      display: flex;
-      gap: 14px;
-      font-size: 0.72rem;
-    }
-
-    .stat-box {
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(142, 202, 230, 0.3);
+      justify-content: space-between;
       padding: 8px 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .win-controls {
+      display: flex;
+      gap: 4px;
+    }
+    .win-btn {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+      background: #ece9d8;
+      color: #000;
+      border: 1px outset #fff;
+      cursor: pointer;
+    }
+    .win-btn.close {
+      background: #e81123;
+      color: #fff;
+    }
+
+    .address-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+    .url-box {
+      flex: 1;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .era-banner {
+      background: #ffd166;
+      color: #000;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      display: none;
+      letter-spacing: 0.5px;
+    }
+
+    .content-area {
+      padding: 20px;
+    }
+
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat-pill {
+      padding: 8px 10px;
       border-radius: 8px;
       text-align: center;
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .stat-pill strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-top: 2px;
     }
 
-    .stat-label { color: var(--muted); font-size: 0.58rem; display: block; margin-bottom: 4px; }
-    .stat-val { color: var(--gold); font-size: 0.85rem; }
-
-    .zone-banner {
-      background: rgba(0, 245, 212, 0.08);
-      border: 1px dashed var(--accent);
-      border-radius: 8px;
-      padding: 10px 14px;
+    /* Iceberg / Era Progress Meter */
+    .era-meter-wrap {
+      margin-bottom: 16px;
+    }
+    .era-meter-labels {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
+      opacity: 0.85;
+      margin-bottom: 4px;
     }
-
-    .zone-name { color: var(--accent); font-weight: 700; }
+    .era-meter-bar {
+      height: 10px;
+      background: rgba(128, 128, 128, 0.25);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid rgba(128, 128, 128, 0.4);
+    }
+    .era-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #00ff66);
+      transition: width 0.6s ease;
+    }
 
     .prompt-card {
-      background: rgba(2, 10, 22, 0.85);
-      border: 2px solid #2b59c3;
-      border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
     }
-
-    .category-tag {
+    .era-tag {
       display: inline-block;
-      background: #2b59c3;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border-radius: 4px;
+      background: #4f46e5;
       color: #fff;
-      font-size: 0.6rem;
-      padding: 5px 9px;
-      border-radius: 5px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
     }
-
-    .prompt-text {
-      font-size: 1.35rem;
-      font-weight: 700;
+    .prompt-question {
+      font-size: 1.25rem;
+      font-weight: 800;
       line-height: 1.35;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
-
-    .hint-text {
+    .prompt-hint {
       font-size: 0.85rem;
-      color: var(--muted);
+      opacity: 0.75;
     }
 
     .input-row {
       display: flex;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
-
     input[type="text"] {
       flex: 1;
-      background: #020813;
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 16px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85);
       color: #fff;
-      font-size: 1.05rem;
-      font-family: inherit;
+      border: 1px solid #475569;
       outline: none;
     }
 
-    input[type="text"]:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 12px rgba(0, 245, 212, 0.25);
-    }
-
-    button {
-      background: var(--accent);
-      color: #021019;
-      border: none;
-      border-radius: 8px;
-      padding: 14px 20px;
-      font-size: 0.75rem;
-      cursor: pointer;
-      transition: transform 0.1s, opacity 0.15s;
-    }
-
-    button:hover:not(:disabled) { transform: translateY(-2px); }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid rgba(142, 202, 230, 0.4);
-      font-size: 0.65rem;
-      padding: 10px 14px;
-    }
-
-    .result-card {
-      border-radius: 10px;
-      padding: 18px;
-      margin-top: 14px;
-      display: none;
-      animation: popIn 0.2s ease-out;
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .result-valid {
-      background: rgba(0, 245, 212, 0.12);
-      border: 2px solid var(--accent);
-    }
-
-    .result-invalid {
-      background: rgba(255, 77, 109, 0.14);
-      border: 2px solid var(--danger);
-    }
-
-    .tier-badge {
-      display: inline-block;
-      font-size: 0.68rem;
-      padding: 5px 10px;
-      border-radius: 6px;
-      margin-bottom: 10px;
-      background: var(--gold);
-      color: #111;
-    }
-
-    .canonical-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .lore-blurb {
+    .btn-primary {
+      padding: 12px 20px;
       font-size: 0.95rem;
-      color: var(--muted);
-      line-height: 1.45;
-      margin-bottom: 14px;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s;
     }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    .history-list {
-      margin-top: 20px;
-      border-top: 1px solid rgba(142, 202, 230, 0.2);
-      padding-top: 14px;
-    }
-
-    .history-item {
+    .sub-controls {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.85rem;
-      padding: 8px 10px;
-      background: rgba(0, 0, 0, 0.3);
+      font-size: 0.8rem;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-skip {
+      background: transparent;
+      border: 1px solid currentColor;
+      color: inherit;
+      padding: 5px 10px;
       border-radius: 6px;
-      margin-bottom: 6px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      opacity: 0.8;
+    }
+    .btn-skip:hover { opacity: 1; }
+
+    .log-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 8px;
+    }
+    .dive-log {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .log-entry {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(128, 128, 128, 0.12);
+      border-left: 4px solid #38bdf8;
+      font-size: 0.88rem;
+    }
+    .log-entry.relic { border-left-color: #ffd166; }
+    .log-entry.miss { border-left-color: #ef4444; }
+    .log-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      margin-bottom: 4px;
     }
 
-    .hidden { display: none !important; }
+    /* Landing Screen Specifics */
+    .landing-hero {
+      text-align: center;
+      padding: 16px 8px;
+    }
+    .landing-logo {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 1.45rem;
+      line-height: 1.5;
+      color: #003399;
+      margin-bottom: 10px;
+    }
+    .landing-sub {
+      font-size: 0.95rem;
+      max-width: 540px;
+      margin: 0 auto 18px;
+      line-height: 1.5;
+    }
+    .era-preview-strip {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .era-chip {
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border: 1px solid #7f9db9;
+      background: #fff;
+      font-weight: bold;
+    }
+    .mode-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Game Over Modal */
+    .gameover-box {
+      text-align: center;
+      padding: 20px;
+    }
+    .share-preview {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 12px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      white-space: pre-line;
+      margin: 14px auto;
+      max-width: 420px;
+      text-align: left;
+    }
+
+    .status-footer {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 12px;
+      font-size: 0.74rem;
+      border-top: 1px solid rgba(128, 128, 128, 0.35);
+      opacity: 0.85;
+    }
+
+    @media (max-width: 600px) {
+      .hud-grid { grid-template-columns: repeat(2, 1fr); }
+      .landing-logo { font-size: 1.1rem; }
+      .input-row { flex-direction: column; }
+    }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <div>
-        <h1 class="pixel">KRILLION:<br>DIGITAL ABYSS</h1>
+<body class="era-landing">
+
+  <div class="browser-shell">
+    <!-- Retro / Dynamic Browser Title Bar -->
+    <div class="title-bar">
+      <span id="windowTitle">🌐 Wayback Abyss - Microsoft Internet Explorer</span>
+      <div class="win-controls">
+        <button class="win-btn" id="soundToggle" title="Toggle Retro Sound" onclick="toggleSound()">🔊</button>
+        <button class="win-btn" title="Home" onclick="returnToHome()">⌂</button>
+        <button class="win-btn close" title="Reset" onclick="returnToHome()">✕</button>
       </div>
-      <div class="stats">
-        <div class="stat-box">
-          <span class="stat-label pixel">DEPTH</span>
-          <span class="stat-val pixel" id="depthDisplay">0m</span>
+    </div>
+
+    <!-- Dynamic Era Address Bar -->
+    <div class="address-bar">
+      <span>Address</span>
+      <div class="url-box" id="addressUrl">http://www.waybackabyss.net/index.htm</div>
+      <span id="eraBadgeTop" style="font-weight:800;">Y2K PORTAL</span>
+    </div>
+
+    <!-- Era Shift Notification Banner -->
+    <div class="era-banner" id="eraBanner">⚠️ TIME SHIFT: ENTERING NEW INTERNET ERA</div>
+
+    <div class="content-area">
+      <!-- ====================================================
+           VIEW 1: INTERNET EXPLORER LANDING PAGE
+      ==================================================== -->
+      <div id="landingView" class="landing-hero">
+        <div class="landing-logo">WAYBACK ABYSS</div>
+        <p class="landing-sub">
+          Dig through the layers of internet history. Common answers keep you near the surface—<strong>obscure deep cuts</strong> sink you backward through time from <strong>2026 Feeds</strong> to <strong>Windows XP</strong>, <strong>90s Geocities</strong>, and <strong>The Digital Void</strong>.
+        </p>
+
+        <div class="era-preview-strip">
+          <span class="era-chip">0m: 2020s Feed</span>
+          <span class="era-chip">750m: 2015 Web 2.0</span>
+          <span class="era-chip">1,750m: 2005 WinXP</span>
+          <span class="era-chip">3,000m: 1997 Geocities</span>
+          <span class="era-chip" style="background:#000;color:#0f6;">4,500m+: Digital Void</span>
         </div>
-        <div class="stat-box">
-          <span class="stat-label pixel">ROUND</span>
-          <span class="stat-val pixel" id="roundDisplay">1 / 7</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label pixel">OXYGEN</span>
-          <span class="stat-val pixel" id="livesDisplay">❤️❤️❤️</span>
+
+        <div class="mode-buttons">
+          <button class="btn-primary" onclick="startGame('daily')">📅 DAILY DIVE (5 ROUNDS)</button>
+          <button class="btn-primary" onclick="startGame('endless')">🕳️ ENDLESS ABYSS</button>
         </div>
       </div>
-    </header>
 
-    <div class="zone-banner">
-      <span>CURRENT ZONE: <span class="zone-name" id="zoneName">SURFACE WEB (2020s TIKTOK & REELS)</span></span>
-      <span id="krillionCount" style="color: var(--gold); font-weight: 700;">✨ 0 Krillions</span>
-    </div>
+      <!-- ====================================================
+           VIEW 2: ACTIVE GAMEPLAY
+      ==================================================== -->
+      <div id="gameView" style="display:none;">
+        <div class="hud-grid">
+          <div class="stat-pill">DEPTH<strong id="depthVal">0m</strong></div>
+          <div class="stat-pill">ERA LAYER<strong id="eraNameVal">2020s Feed</strong></div>
+          <div class="stat-pill">RELICS<strong id="relicVal">0 🏺</strong></div>
+          <div class="stat-pill">SIGNAL<strong id="heartsVal">❤️❤️❤️</strong></div>
+        </div>
 
-    <!-- Active Game View -->
-    <div id="gameView">
-      <div class="prompt-card">
-        <span class="category-tag pixel" id="categoryTag">LOADING...</span>
-        <div class="prompt-text" id="promptText">Connecting to AI Sonar...</div>
-        <div class="hint-text" id="hintText"></div>
-      </div>
+        <div class="era-meter-wrap">
+          <div class="era-meter-labels">
+            <span>2020s</span>
+            <span>2015</span>
+            <span>2005 XP</span>
+            <span>1997 95</span>
+            <span>VOID (4,500m+)</span>
+          </div>
+          <div class="era-meter-bar">
+            <div class="era-meter-fill" id="eraMeterFill"></div>
+          </div>
+        </div>
 
-      <form id="guessForm" class="input-row">
-        <input type="text" id="guessInput" placeholder="Type any valid internet answer..." autocomplete="off" required />
-        <button type="submit" class="pixel" id="submitBtn">DIVE!</button>
-      </form>
+        <div class="prompt-card">
+          <div class="era-tag" id="promptTag">LOADING ARCHIVE...</div>
+          <div class="prompt-question" id="promptQuestion">Connecting to Wayback Abyss Judge...</div>
+          <div class="prompt-hint" id="promptHint">Type any valid internet memory—typos are auto-repaired.</div>
+        </div>
 
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <button type="button" class="btn-secondary pixel" id="skipBtn">SKIP PROMPT (-1 ❤️)</button>
-        <span id="statusMsg" style="font-size: 0.8rem; color: var(--muted);">AI Judge accepts any real answer & fixes typos</span>
-      </div>
+        <div class="input-row">
+          <input type="text" id="answerInput" placeholder="Type your answer and press Enter..." autocomplete="off" onkeydown="if(event.key==='Enter') submitAnswer()" />
+          <button class="btn-primary" id="submitBtn" onclick="submitAnswer()">DIVE!</button>
+        </div>
 
-      <div id="resultCard" class="result-card">
-        <div class="tier-badge pixel" id="tierBadge">RARE +600m</div>
-        <div class="canonical-title" id="canonicalTitle">Answer Name</div>
-        <div class="lore-blurb" id="loreBlurb">Trivia explanation goes here.</div>
-        <button type="button" class="pixel" id="nextRoundBtn">NEXT DIVE ➔</button>
-      </div>
-    </div>
+        <div class="sub-controls">
+          <button class="btn-skip" id="skipBtn" onclick="skipPrompt()">SKIP ARCHIVE (-1 ❤️)</button>
+          <span id="roundTracker">Round 1 / 5</span>
+        </div>
 
-    <!-- Game Over View -->
-    <div id="gameOverView" class="hidden" style="text-align: center; padding: 20px 0;">
-      <h2 class="pixel" style="color: var(--accent); margin-bottom: 14px; line-height: 1.5;" id="endTitle">DIVE COMPLETE!</h2>
-      <p style="font-size: 1.1rem; margin-bottom: 8px;">Final Depth Reached: <strong style="color: var(--gold);" id="finalDepth">0m</strong></p>
-      <p style="color: var(--muted); margin-bottom: 22px;" id="finalZoneMsg">You reached the Midnight Meme Zone.</p>
-      <button type="button" class="pixel" onclick="resetGame()">DIVE AGAIN</button>
-    </div>
-
-    <div class="history-list" id="historySection">
-      <div class="pixel" style="font-size: 0.62rem; color: var(--muted); margin-bottom: 10px;">DIVE LOG</div>
-      <div id="historyList"></div>
-    </div>
-  </div>
-
-  <script>
-    const STARTER_PROMPTS = [
-      { category: "2010s VINE", prompt: "Name a Vine video that lives rent-free in everyone's head", exampleHint: "e.g., Road Work Ahead" },
-      { category: "VIRAL GAMING", prompt: "Name an indie or browser game that exploded on YouTube or Twitch", exampleHint: "e.g., Among Us or Happy Wheels" },
-      { category: "INTERNET LORE", prompt: "Name an infamous internet mystery, ARG, or creepypasta", exampleHint: "e.g., Cicada 3301 or Backrooms" },
-      { category: "MEME ARCHIVE", prompt: "Name a viral animal that became a massive meme", exampleHint: "e.g., Doge or Moo Deng" }
-    ];
-
-    let state = {
-      depth: 0,
-      round: 1,
-      maxRounds: 7,
-      lives: 3,
-      krillions: 0,
-      currentPrompt: null,
-      usedPrompts: [],
-      history: []
-    };
-
-    const ZONES = [
-      { min: 0, name: "SURFACE WEB (2020s TIKTOK & REELS)", top: "#042a4a", bottom: "#010814" },
-      { min: 800, name: "TWILIGHT ZONE (2016–2019 YOUTUBE & TWITTER)", top: "#031d38", bottom: "#01050d" },
-      { min: 1800, name: "MIDNIGHT ZONE (VINE, TUMBLR & MLG ERA)", top: "#061130", bottom: "#010308" },
-      { min: 3000, name: "THE ABYSS (EARLY FLASH, NEWGROUNDS & FORUMS)", top: "#0d0628", bottom: "#000000" },
-      { min: 4500, name: "LOST WAYBACK TRENCH (FORGOTTEN INTERNET)", top: "#160322", bottom: "#000000" }
-    ];
-
-    function getTier(score) {
-      if (score >= 90) return { label: "👑 ONE IN A KRILLION", meters: 1000, isKrillion: true };
-      if (score >= 71) return { label: "🦑 DEEP CUT", meters: 850, isKrillion: false };
-      if (score >= 46) return { label: "🐙 RARE", meters: 600, isKrillion: false };
-      if (score >= 21) return { label: "🐟 SCHOOLER", meters: 300, isKrillion: false };
-      return { label: "🦠 PLANKTON (OBVIOUS)", meters: 100, isKrillion: false };
-    }
-
-    function updateHUD() {
-      document.getElementById('depthDisplay').textContent = `${state.depth.toLocaleString()}m`;
-      document.getElementById('roundDisplay').textContent = `${state.round} / ${state.maxRounds}`;
-      document.getElementById('livesDisplay').textContent = state.lives > 0 ? '❤️'.repeat(state.lives) : '💀';
-      document.getElementById('krillionCount').textContent = `✨ ${state.krillions} Krillion${state.krillions === 1 ? '' : 's'}`;
-
-      let activeZone = ZONES[0];
-      for (const z of ZONES) {
-        if (state.depth >= z.min) activeZone = z;
-      }
-      document.getElementById('zoneName').textContent = activeZone.name;
-      document.body.style.background = `linear-gradient(180deg, ${activeZone.top} 0%, ${activeZone.bottom} 100%)`;
-    }
-
-    async function loadNextPrompt() {
-      document.getElementById('resultCard').style.display = 'none';
-      document.getElementById('guessForm').classList.remove('hidden');
-      document.getElementById('skipBtn').classList.remove('hidden');
-      document.getElementById('guessInput').value = '';
-      document.getElementById('guessInput').disabled = true;
-      document.getElementById('submitBtn').disabled = true;
-      document.getElementById('categoryTag').textContent = 'SCANNING DEPTHS...';
-      document.getElementById('promptText').textContent = 'Generating fresh internet prompt...';
-      document.getElementById('hintText').textContent = '';
-
-      try {
-        const res = await fetch('/api/judge', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'new_prompt', usedPrompts: state.usedPrompts })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.prompt) throw new Error(data.error || 'Fallback');
-        state.currentPrompt = data;
-      } catch (err) {
-        const fallback = STARTER_PROMPTS[(state.round - 1) % STARTER_PROMPTS.length];
-        state.currentPrompt = fallback;
-      }
-
-      state.usedPrompts.push(state.currentPrompt.prompt);
-      document.getElementById('categoryTag').textContent = state.currentPrompt.category;
-      document.getElementById('promptText').textContent = state.currentPrompt.prompt;
-      document.getElementById('hintText').textContent = state.currentPrompt.exampleHint || '';
-      document.getElementById('guessInput').disabled = false;
-      document.getElementById('submitBtn').disabled = false;
-      document.getElementById('guessInput').focus();
-    }
-
-    document.getElementById('guessForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const guess = document.getElementById('guessInput').value.trim();
-      if (!guess) return;
-
-      document.getElementById('guessInput').disabled = true;
-      document.getElementById('submitBtn').disabled = true;
-      document.getElementById('submitBtn').textContent = 'JUDGING...';
-
-      try {
-        const res = await fetch('/api/judge', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: 'judge',
-            prompt: state.currentPrompt.prompt,
-            guess
-          })
-        });
-        const result = await res.json();
-        if (!res.ok) throw new Error(result.error || 'AI Judge error');
-
-        showResult(result, guess);
-      } catch (err) {
-        alert(`Connection error: ${err.message}. Make sure GEMINI_API_KEY is added in Vercel Settings and redeployed!`);
-        document.getElementById('guessInput').disabled = false;
-        document.getElementById('submitBtn').disabled = false;
-      } finally {
-        document.getElementById('submitBtn').textContent = 'DIVE!';
-      }
-    });
-
-    function showResult(result, rawGuess) {
-      const card = document.getElementById('resultCard');
-      const badge = document.getElementById('tierBadge');
-      const title = document.getElementById('canonicalTitle');
-      const blurb = document.getElementById('loreBlurb');
-
-      document.getElementById('guessForm').classList.add('hidden');
-      document.getElementById('skipBtn').classList.add('hidden');
-      card.style.display = 'block';
-
-      if (result.valid) {
-        const tier = getTier(result.rarityScore || 50);
-        state.depth += tier.meters;
-        if (tier.isKrillion) {
-          state.krillions += 1;
-          if (state.lives < 3) state.lives += 1;
-        }
-
-        card.className = 'result-card result-valid';
-        badge.style.background = 'var(--gold)';
-        badge.textContent = `${tier.label} (+${tier.meters}m • Rarity ${result.rarityScore}/100)`;
-        title.textContent = result.canonicalName || rawGuess;
-        blurb.textContent = result.loreBlurb || 'Valid internet deep cut!';
-        addHistory(result.canonicalName || rawGuess, `+${tier.meters}m`, true);
-      } else {
-        state.lives -= 1;
-        card.className = 'result-card result-invalid';
-        badge.style.background = 'var(--danger)';
-        badge.style.color = '#fff';
-        badge.textContent = '❌ INVALID / NOT FOUND (-1 ❤️)';
-        title.textContent = `"${rawGuess}"`;
-        blurb.textContent = result.loreBlurb || 'The AI Judge could not verify that answer for this category.';
-        addHistory(rawGuess, 'MISS', false);
-      }
-
-      updateHUD();
-    }
-
-    function addHistory(answer, points, ok) {
-      const list = document.getElementById('historyList');
-      const row = document.createElement('div');
-      row.className = 'history-item';
-      row.innerHTML = `<span>${ok ? '✅' : '❌'} <strong>${answer}</strong></span><span style="color:${ok ? 'var(--accent)' : 'var(--danger)'}; font-weight:700;">${points}</span>`;
-      list.prepend(row);
-    }
-
-    document.getElementById('skipBtn').addEventListener('click', () => {
-      state.lives -= 1;
-      addHistory('Skipped Prompt', '-1 ❤️', false);
-      updateHUD();
-      advanceTurn();
-    });
-
-    document.getElementById('nextRoundBtn').addEventListener('click', advanceTurn);
-
-    function advanceTurn() {
-      if (state.lives <= 0 || state.round >= state.maxRounds) {
-        endGame();
-      } else {
-        state.round += 1;
-        updateHUD();
-        loadNextPrompt();
-      }
-    }
-
-    function endGame() {
-      document.getElementById('gameView').classList.add('hidden');
-      document.getElementById('gameOverView').classList.remove('hidden');
-      document.getElementById('endTitle').textContent = state.lives <= 0 ? 'OUT OF OXYGEN!' : 'DIVE COMPLETE!';
-      document.getElementById('finalDepth').textContent = `${state.depth.toLocaleString()}m`;
-      document.getElementById('finalZoneMsg').textContent = `Final Zone: ${document.getElementById('zoneName').textContent}`;
-    }
-
-    function resetGame() {
-      state = { depth: 0, round: 1, maxRounds: 7, lives: 3, krillions: 0, currentPrompt: null, usedPrompts: [], history: [] };
-      document.getElementById('historyList').innerHTML = '';
-      document.getElementById('gameOverView').classList.add('hidden');
-      document.getElementById('gameView').classList.remove('hidden');
-      updateHUD();
-      loadNextPrompt();
-    }
-
-    updateHUD();
-    loadNextPrompt();
-  </script>
-</body>
-</html>
-
+        <div class="log-title">ARCHIVE DESCENT LOG</div>
+        <div class="dive-log" id="dive
