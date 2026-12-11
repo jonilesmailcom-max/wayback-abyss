@@ -8,17 +8,33 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'Missing GEMINI_API_KEY in Vercel Environment Variables.' });
   }
 
-  const { action, prompt, guess, usedPrompts = [] } = req.body || {};
+  const { action, depth = 0, mode = 'endless', round = 1, usedQuestions = [], question, eraTag, answer } = req.body;
 
   try {
-    if (action === 'new_prompt') {
-      const systemPrompt = `You are the question generator for KRILLION: DIGITAL ABYSS, a retro internet-culture trivia game covering 2010s–2026 internet culture, memes, gaming, YouTube, Vine, TikTok, Twitch, and viral moments.
-Generate ONE engaging open-ended prompt that has dozens of possible valid answers ranging from super mainstream to ultra-obscure deep cuts.
-Avoid repeating these recent prompts: ${JSON.stringify(usedPrompts.slice(-10))}.
-Return strictly valid JSON with keys:
-- "category": short uppercase tag (e.g., "2010s MEMES", "VIRAL GAMING", "INTERNET LORE", "CREATOR DRAMA", "TIKTOK & VINE")
-- "prompt": the question (e.g., "Name a Vine video everyone quoted in high school")
-- "exampleHint": one super obvious 10-point example answer so players understand the format`;
+    if (action === 'generate') {
+      let targetEra = '2020s TikTok, Reels, modern memes, and current internet culture';
+      if (depth >= 4500) targetEra = '1980s–1994 early internet, Usenet, BBS, classic DOS/web pioneers, and deep internet lore';
+      else if (depth >= 3000) targetEra = '1995–2002 Windows 95/98 era, Geocities, Newgrounds, Flash animations, AIM, and early forums';
+      else if (depth >= 1750) targetEra = '2003–2011 Windows XP era, early YouTube, MySpace, Rage Comics, Runescape, and classic flash games';
+      else if (depth >= 750) targetEra = '2012–2018 Vine, Tumblr, MLG memes, Overwatch/Fortnite launch, and peak Web 2.0 viral trends';
+
+      const seedInstruction =
+        mode === 'daily'
+          ? `Use today's UTC date (${new Date().toISOString().slice(0, 10)}) and round ${round} so all players get a consistent daily prompt.`
+          : 'Generate a fresh, creative prompt.';
+
+      const promptText = `You are the archive curator for WAYBACK ABYSS, an internet history trivia game.
+Generate ONE open-ended trivia prompt where there are dozens of valid answers ranging from obvious mainstream picks to obscure deep cuts.
+Target Era: ${targetEra}.
+${seedInstruction}
+Do NOT repeat any of these previous questions: ${JSON.stringify(usedQuestions)}.
+
+Return ONLY valid JSON with no markdown backticks:
+{
+  "eraTag": "SHORT ERA BADGE (e.g. 2006 YOUTUBE or 2015 VINE)",
+  "question": "Clear, fun prompt asking the player to name something from that internet era",
+  "example": "One well-known mainstream example answer"
+}`;
 
       const response = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
@@ -26,75 +42,68 @@ Return strictly valid JSON with keys:
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: systemPrompt }] }],
-            generationConfig: {
-              responseMimeType: 'application/json',
-              temperature: 1.0,
-            },
-          }),
+            contents: [{ parts: [{ text: promptText }] }],
+            generationConfig: { temperature: 0.9, responseMimeType: 'application/json' }
+          })
         }
       );
 
       const data = await response.json();
       if (!response.ok) {
-        return res.status(response.status).json({ error: data.error?.message || 'Gemini API error' });
+        throw new Error(data.error?.message || 'Gemini API error during prompt generation');
       }
 
       const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
       return res.status(200).json(JSON.parse(rawText));
     }
 
-    // Default action: judge player's answer
-    if (!prompt || !guess) {
-      return res.status(400).json({ error: 'Missing prompt or guess' });
-    }
-
-    const judgePrompt = `You are the fair, knowledgeable AI Judge for KRILLION: DIGITAL ABYSS, an internet-culture trivia game.
-Prompt: "${prompt}"
-Player's Answer: "${guess}"
+    if (action === 'grade') {
+      const gradePrompt = `You are the AI Judge for WAYBACK ABYSS, an internet history trivia game.
+Prompt Era: ${eraTag}
+Question: "${question}"
+Player's Answer: "${answer}"
 
 Rules:
-1. Be generous with spelling, typos, abbreviations, nicknames, and phrasing! If the player clearly meant a real, valid example that fits the prompt, mark "valid": true and clean up the spelling in "canonicalName".
-2. Only mark "valid": false if the answer is completely made up, factually wrong for the category, or gibberish.
-3. Score "rarityScore" from 1 to 100 based on how obscure the answer is among general internet users:
-   - 1–20: Everybody knows it (super mainstream)
-   - 21–45: Well-known online
-   - 46–70: Solid internet knowledge
-   - 71–89: Deep cut / niche lore
-   - 90–100: True "One in a Krillion" ultra-obscure deep cut
-4. Write a punchy 1-sentence "loreBlurb" explaining the reference or why it fits.
+1. Be generous with spelling, typos, abbreviations, or partial titles—if you recognize the real internet meme, video, game, site, or moment they mean, mark "valid": true and fix the spelling in "canonicalAnswer".
+2. Only mark "valid": false if the answer is completely made up, nonsense, or totally unrelated to the prompt.
+3. Score valid answers by how obscure/deep-cut they are in internet history:
+   - 100 to 200 points ("SURFACE PICK"): Extremely obvious, top-3 answer everyone guesses first.
+   - 300 to 550 points ("SOLID ARCHIVE"): Well-known, good memory, mid-tier obscurity.
+   - 600 to 800 points ("DEEP CUT"): Niche, forgotten, or cult-classic reference.
+   - 850 to 1000 points ("LOST TO TIME"): Ultra-obscure, legendary deep-web relic that few remember.
 
-Return strictly valid JSON with keys:
+Return ONLY valid JSON with no markdown backticks:
 {
-  "valid": boolean,
-  "canonicalName": string,
-  "rarityScore": number,
-  "loreBlurb": string
+  "valid": true or false,
+  "canonicalAnswer": "Properly spelled name of the answer",
+  "tier": "SURFACE PICK | SOLID ARCHIVE | DEEP CUT | LOST TO TIME",
+  "points": number between 100 and 1000 (or 0 if invalid),
+  "blurb": "1 punchy, entertaining sentence of internet lore about their answer (or why it missed)"
 }`;
 
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: judgePrompt }] }],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            temperature: 0.3,
-          },
-        }),
-      }
-    );
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: gradePrompt }] }],
+            generationConfig: { temperature: 0.4, responseMimeType: 'application/json' }
+          })
+        }
+      );
 
-    const data = await response.json();
-    if (!response.ok) {
-      return res.status(response.status).json({ error: data.error?.message || 'Gemini API error' });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error?.message || 'Gemini API error during grading');
+      }
+
+      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+      return res.status(200).json(JSON.parse(rawText));
     }
 
-    const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-    return res.status(200).json(JSON.parse(rawText));
-  } catch (err) {
-    return res.status(500).json({ error: err.message || 'Server error' });
+    return res.status(400).json({ error: 'Invalid action' });
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
   }
 }
