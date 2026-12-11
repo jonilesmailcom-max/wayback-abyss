@@ -10,9 +10,6 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* ============================================================
-       ERA 0: LANDING / Y2K INTERNET EXPLORER DESKTOP
-    ============================================================ */
     body {
       min-height: 100vh;
       display: flex;
@@ -25,9 +22,6 @@
       background: #008080;
     }
 
-    /* ============================================================
-       DYNAMIC ERA THEMES (SHIFT AS DEPTH INCREASES)
-    ============================================================ */
     /* ERA 1: 0m - 749m | 2020s Surface Feed */
     body.era-2020s {
       background: radial-gradient(circle at top, #1e1b4b 0%, #090d16 100%);
@@ -69,7 +63,7 @@
       font-weight: 800;
     }
 
-    /* ERA 2: 750m - 1,749m | 2015 Web 2.0 / Vine & Twitter Era */
+    /* ERA 2: 750m - 1,749m | 2015 Web 2.0 */
     body.era-2010s {
       background: #e6ecf0;
       color: #14171a;
@@ -120,7 +114,7 @@
       border: 2px solid #1da1f2;
     }
 
-    /* ERA 3: 1,750m - 2,999m | 2005 Windows XP Luna / IE6 Era */
+    /* ERA 3 & LANDING: 2005 Windows XP Luna / IE6 */
     body.era-xp, body.era-landing {
       background: linear-gradient(180deg, #245edb 0%, #3a77eb 60%, #3d9a3d 61%, #267326 100%);
       color: #000000;
@@ -174,7 +168,7 @@
       border-radius: 0;
     }
 
-    /* ERA 4: 3,000m - 4,499m | 1997 Windows 95 / Geocities Web 1.0 */
+    /* ERA 4: 3,000m - 4,499m | 1997 Windows 95 / Geocities */
     body.era-90s {
       background: #008080;
       color: #000000;
@@ -229,7 +223,7 @@
       border-radius: 0;
     }
 
-    /* ERA 5: 4,500m+ | 1989 THE DIGITAL VOID / CRT TERMINAL */
+    /* ERA 5: 4,500m+ | 1989 THE DIGITAL VOID */
     body.era-void {
       background: #000000;
       color: #00ff66;
@@ -297,9 +291,6 @@
       border-radius: 0;
     }
 
-    /* ============================================================
-       SHARED STRUCTURAL LAYOUT
-    ============================================================ */
     .browser-shell {
       width: 100%;
       max-width: 780px;
@@ -316,13 +307,10 @@
       font-size: 0.88rem;
     }
 
-    .win-controls {
-      display: flex;
-      gap: 4px;
-    }
+    .win-controls { display: flex; gap: 4px; }
     .win-btn {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -333,10 +321,7 @@
       border: 1px outset #fff;
       cursor: pointer;
     }
-    .win-btn.close {
-      background: #e81123;
-      color: #fff;
-    }
+    .win-btn.close { background: #e81123; color: #fff; }
 
     .address-bar {
       display: flex;
@@ -365,9 +350,7 @@
       letter-spacing: 0.5px;
     }
 
-    .content-area {
-      padding: 20px;
-    }
+    .content-area { padding: 20px; }
 
     .hud-grid {
       display: grid;
@@ -383,16 +366,9 @@
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
-    .stat-pill strong {
-      display: block;
-      font-size: 1.05rem;
-      margin-top: 2px;
-    }
+    .stat-pill strong { display: block; font-size: 1.05rem; margin-top: 2px; }
 
-    /* Iceberg / Era Progress Meter */
-    .era-meter-wrap {
-      margin-bottom: 16px;
-    }
+    .era-meter-wrap { margin-bottom: 16px; }
     .era-meter-labels {
       display: flex;
       justify-content: space-between;
@@ -414,10 +390,7 @@
       transition: width 0.6s ease;
     }
 
-    .prompt-card {
-      padding: 18px;
-      margin-bottom: 14px;
-    }
+    .prompt-card { padding: 18px; margin-bottom: 14px; }
     .era-tag {
       display: inline-block;
       padding: 3px 9px;
@@ -429,22 +402,10 @@
       margin-bottom: 8px;
       text-transform: uppercase;
     }
-    .prompt-question {
-      font-size: 1.25rem;
-      font-weight: 800;
-      line-height: 1.35;
-      margin-bottom: 6px;
-    }
-    .prompt-hint {
-      font-size: 0.85rem;
-      opacity: 0.75;
-    }
+    .prompt-question { font-size: 1.25rem; font-weight: 800; line-height: 1.35; margin-bottom: 6px; }
+    .prompt-hint { font-size: 0.85rem; opacity: 0.75; }
 
-    .input-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
+    .input-row { display: flex; gap: 8px; margin-bottom: 8px; }
     input[type="text"] {
       flex: 1;
       padding: 12px 14px;
@@ -462,6 +423,7 @@
       cursor: pointer;
       transition: transform 0.1s ease, opacity 0.2s;
     }
+    .btn-primary:hover { filter: brightness(1.06); }
     .btn-primary:active { transform: scale(0.98); }
     .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -509,18 +471,9 @@
     }
     .log-entry.relic { border-left-color: #ffd166; }
     .log-entry.miss { border-left-color: #ef4444; }
-    .log-header {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
+    .log-header { display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 4px; }
 
-    /* Landing Screen Specifics */
-    .landing-hero {
-      text-align: center;
-      padding: 16px 8px;
-    }
+    .landing-hero { text-align: center; padding: 16px 8px; }
     .landing-logo {
       font-family: 'Press Start 2P', monospace;
       font-size: 1.45rem;
@@ -528,12 +481,7 @@
       color: #003399;
       margin-bottom: 10px;
     }
-    .landing-sub {
-      font-size: 0.95rem;
-      max-width: 540px;
-      margin: 0 auto 18px;
-      line-height: 1.5;
-    }
+    .landing-sub { font-size: 0.95rem; max-width: 540px; margin: 0 auto 18px; line-height: 1.5; }
     .era-preview-strip {
       display: flex;
       justify-content: center;
@@ -548,18 +496,9 @@
       background: #fff;
       font-weight: bold;
     }
-    .mode-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .mode-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 
-    /* Game Over Modal */
-    .gameover-box {
-      text-align: center;
-      padding: 20px;
-    }
+    .gameover-box { text-align: center; padding: 20px; }
     .share-preview {
       background: rgba(0, 0, 0, 0.25);
       padding: 12px;
@@ -591,30 +530,25 @@
 <body class="era-landing">
 
   <div class="browser-shell">
-    <!-- Retro / Dynamic Browser Title Bar -->
     <div class="title-bar">
       <span id="windowTitle">🌐 Wayback Abyss - Microsoft Internet Explorer</span>
       <div class="win-controls">
-        <button class="win-btn" id="soundToggle" title="Toggle Retro Sound" onclick="toggleSound()">🔊</button>
-        <button class="win-btn" title="Home" onclick="returnToHome()">⌂</button>
-        <button class="win-btn close" title="Reset" onclick="returnToHome()">✕</button>
+        <button type="button" class="win-btn" id="soundToggle" title="Toggle Retro Sound">🔊</button>
+        <button type="button" class="win-btn" id="homeBtn" title="Home">⌂</button>
+        <button type="button" class="win-btn close" id="closeBtn" title="Reset">✕</button>
       </div>
     </div>
 
-    <!-- Dynamic Era Address Bar -->
     <div class="address-bar">
       <span>Address</span>
       <div class="url-box" id="addressUrl">http://www.waybackabyss.net/index.htm</div>
       <span id="eraBadgeTop" style="font-weight:800;">Y2K PORTAL</span>
     </div>
 
-    <!-- Era Shift Notification Banner -->
     <div class="era-banner" id="eraBanner">⚠️ TIME SHIFT: ENTERING NEW INTERNET ERA</div>
 
     <div class="content-area">
-      <!-- ====================================================
-           VIEW 1: INTERNET EXPLORER LANDING PAGE
-      ==================================================== -->
+      <!-- VIEW 1: INTERNET EXPLORER LANDING PAGE -->
       <div id="landingView" class="landing-hero">
         <div class="landing-logo">WAYBACK ABYSS</div>
         <p class="landing-sub">
@@ -630,14 +564,12 @@
         </div>
 
         <div class="mode-buttons">
-          <button class="btn-primary" onclick="startGame('daily')">📅 DAILY DIVE (5 ROUNDS)</button>
-          <button class="btn-primary" onclick="startGame('endless')">🕳️ ENDLESS ABYSS</button>
+          <button type="button" class="btn-primary" id="startDailyBtn">📅 DAILY DIVE (5 ROUNDS)</button>
+          <button type="button" class="btn-primary" id="startEndlessBtn">🕳️ ENDLESS ABYSS</button>
         </div>
       </div>
 
-      <!-- ====================================================
-           VIEW 2: ACTIVE GAMEPLAY
-      ==================================================== -->
+      <!-- VIEW 2: ACTIVE GAMEPLAY -->
       <div id="gameView" style="display:none;">
         <div class="hud-grid">
           <div class="stat-pill">DEPTH<strong id="depthVal">0m</strong></div>
@@ -666,14 +598,418 @@
         </div>
 
         <div class="input-row">
-          <input type="text" id="answerInput" placeholder="Type your answer and press Enter..." autocomplete="off" onkeydown="if(event.key==='Enter') submitAnswer()" />
-          <button class="btn-primary" id="submitBtn" onclick="submitAnswer()">DIVE!</button>
+          <input type="text" id="answerInput" placeholder="Type your answer and press Enter..." autocomplete="off" />
+          <button type="button" class="btn-primary" id="submitBtn">DIVE!</button>
         </div>
 
         <div class="sub-controls">
-          <button class="btn-skip" id="skipBtn" onclick="skipPrompt()">SKIP ARCHIVE (-1 ❤️)</button>
+          <button type="button" class="btn-skip" id="skipBtn">SKIP ARCHIVE (-1 ❤️)</button>
           <span id="roundTracker">Round 1 / 5</span>
         </div>
 
         <div class="log-title">ARCHIVE DESCENT LOG</div>
-        <div class="dive-log" id="dive
+        <div class="dive-log" id="diveLog"></div>
+      </div>
+
+      <!-- VIEW 3: GAME OVER -->
+      <div id="gameOverView" class="gameover-box" style="display:none;">
+        <h2 style="font-size:1.5rem; margin-bottom:6px;">CONNECTION LOST IN THE ABYSS</h2>
+        <p id="finalSummary" style="opacity:0.85;"></p>
+        <div class="share-preview" id="shareTextBox"></div>
+        <div class="mode-buttons">
+          <button type="button" class="btn-primary" id="copyBtn">📋 COPY DIVE LOG</button>
+          <button type="button" class="btn-primary" id="newDiveBtn">🔄 NEW DIVE</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-footer">
+      <span id="statusLeft">Done</span>
+      <span id="statusRight">🌐 Wayback AI Judge Active</span>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let state = {
+        mode: 'daily',
+        depth: 0,
+        hearts: 3,
+        relics: 0,
+        round: 1,
+        maxRounds: 5,
+        currentEraId: 'era-2020s',
+        currentPrompt: null,
+        usedQuestions: [],
+        history: [],
+        soundOn: true,
+        busy: false
+      };
+
+      const ERAS = [
+        {
+          id: 'era-2020s',
+          minDepth: 0,
+          name: '2020s Feed',
+          badge: 'SURFACE WEB',
+          title: 'Wayback Abyss — Modern Feed',
+          url: 'https://fyp.waybackabyss.app/trending'
+        },
+        {
+          id: 'era-2010s',
+          minDepth: 750,
+          name: '2015 Web 2.0',
+          badge: 'WEB 2.0 ERA',
+          title: 'Wayback Abyss — Vine & Twitter Archive',
+          url: 'https://vine-archive.waybackabyss.net/loop'
+        },
+        {
+          id: 'era-xp',
+          minDepth: 1750,
+          name: '2005 WinXP',
+          badge: 'IE6 / XP ERA',
+          title: 'Wayback Abyss - Microsoft Internet Explorer',
+          url: 'http://www.waybackabyss.com/forums/index.php'
+        },
+        {
+          id: 'era-90s',
+          minDepth: 3000,
+          name: '1997 Geocities',
+          badge: 'WEB 1.0 (56K)',
+          title: 'Netscape Navigator - [Wayback Geocities Ring]',
+          url: 'http://www.geocities.com/SiliconValley/Abyss98/'
+        },
+        {
+          id: 'era-void',
+          minDepth: 4500,
+          name: 'Digital Void',
+          badge: '0x0000VOID',
+          title: 'TERMINAL://WAYBACK_ABYSS [ROOT ACCESS]',
+          url: 'void://0x4F2A/forgotten_sectors/abyss.bin'
+        }
+      ];
+
+      let audioCtx = null;
+      function getAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, type, duration, delay = 0) {
+        if (!state.soundOn) return;
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          if (ctx.state === 'suspended') ctx.resume();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + duration);
+        } catch (e) {}
+      }
+
+      function playEraShiftSound() {
+        playTone(220, 'square', 0.12, 0);
+        playTone(330, 'square', 0.12, 0.1);
+        playTone(550, 'sawtooth', 0.25, 0.2);
+      }
+
+      function playRelicSound() {
+        playTone(523.25, 'triangle', 0.15, 0);
+        playTone(659.25, 'triangle', 0.15, 0.1);
+        playTone(783.99, 'triangle', 0.15, 0.2);
+        playTone(1046.5, 'triangle', 0.35, 0.3);
+      }
+
+      function playMissSound() {
+        playTone(160, 'sawtooth', 0.25, 0);
+        playTone(110, 'sawtooth', 0.3, 0.15);
+      }
+
+      function toggleSound() {
+        state.soundOn = !state.soundOn;
+        document.getElementById('soundToggle').textContent = state.soundOn ? '🔊' : '🔇';
+      }
+
+      function updateEraTheme(forceNotify = false) {
+        let activeEra = ERAS[0];
+        for (const era of ERAS) {
+          if (state.depth >= era.minDepth) activeEra = era;
+        }
+
+        const changed = activeEra.id !== state.currentEraId;
+        state.currentEraId = activeEra.id;
+
+        document.body.className = activeEra.id;
+        document.getElementById('windowTitle').textContent = activeEra.title;
+        document.getElementById('addressUrl').textContent = activeEra.url;
+        document.getElementById('eraBadgeTop').textContent = activeEra.badge;
+        document.getElementById('eraNameVal').textContent = activeEra.name;
+
+        const pct = Math.min(100, (state.depth / 4500) * 100);
+        document.getElementById('eraMeterFill').style.width = pct + '%';
+
+        if (changed && forceNotify) {
+          playEraShiftSound();
+          const banner = document.getElementById('eraBanner');
+          banner.textContent = `⚠️ TIME SHIFT: DESCENDED INTO ${activeEra.name.toUpperCase()} (${activeEra.badge})`;
+          banner.style.display = 'block';
+          setTimeout(() => { banner.style.display = 'none'; }, 3500);
+        }
+      }
+
+      function returnToHome() {
+        document.body.className = 'era-landing';
+        document.getElementById('windowTitle').textContent = '🌐 Wayback Abyss - Microsoft Internet Explorer';
+        document.getElementById('addressUrl').textContent = 'http://www.waybackabyss.net/index.htm';
+        document.getElementById('eraBadgeTop').textContent = 'Y2K PORTAL';
+        document.getElementById('landingView').style.display = 'block';
+        document.getElementById('gameView').style.display = 'none';
+        document.getElementById('gameOverView').style.display = 'none';
+        document.getElementById('statusLeft').textContent = 'Done';
+      }
+
+      async function startGame(mode) {
+        playTone(440, 'square', 0.1);
+        state = {
+          mode,
+          depth: 0,
+          hearts: 3,
+          relics: 0,
+          round: 1,
+          maxRounds: mode === 'daily' ? 5 : 999,
+          currentEraId: 'era-2020s',
+          currentPrompt: null,
+          usedQuestions: [],
+          history: [],
+          soundOn: state.soundOn,
+          busy: false
+        };
+
+        document.getElementById('landingView').style.display = 'none';
+        document.getElementById('gameOverView').style.display = 'none';
+        document.getElementById('gameView').style.display = 'block';
+        document.getElementById('diveLog').innerHTML = '';
+
+        updateEraTheme(false);
+        updateHUD();
+        await fetchNextPrompt();
+      }
+
+      function updateHUD() {
+        document.getElementById('depthVal').textContent = `${state.depth.toLocaleString()}m`;
+        document.getElementById('relicVal').textContent = `${state.relics} 🏺`;
+        document.getElementById('heartsVal').textContent = state.hearts > 0 ? '❤️'.repeat(state.hearts) : '💀';
+        document.getElementById('roundTracker').textContent =
+          state.mode === 'daily' ? `Round ${state.round} / ${state.maxRounds}` : `Endless Dive #${state.round}`;
+      }
+
+      async function fetchNextPrompt() {
+        setLoading(true, 'Scanning historical archives...');
+        try {
+          const res = await fetch('/api/judge', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'generate',
+              depth: state.depth,
+              mode: state.mode,
+              round: state.round,
+              usedQuestions: state.usedQuestions
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || data.error) throw new Error(data.error || 'Failed to load prompt');
+
+          state.currentPrompt = data;
+          state.usedQuestions.push(data.question);
+
+          document.getElementById('promptTag').textContent = data.eraTag || 'INTERNET ARCHIVE';
+          document.getElementById('promptQuestion').textContent = data.question;
+          document.getElementById('promptHint').textContent = `e.g., ${data.example || 'Any valid answer'}`;
+          document.getElementById('answerInput').value = '';
+        } catch (err) {
+          document.getElementById('promptTag').textContent = 'CONNECTION ERROR';
+          document.getElementById('promptQuestion').textContent = err.message;
+          document.getElementById('promptHint').textContent = 'Check your Vercel GEMINI_API_KEY and api/judge.js.';
+        } finally {
+          setLoading(false, 'Ready');
+          document.getElementById('answerInput').focus();
+        }
+      }
+
+      async function submitAnswer() {
+        if (state.busy || !state.currentPrompt) return;
+        const raw = document.getElementById('answerInput').value.trim();
+        if (!raw) return;
+
+        setLoading(true, 'AI Judge verifying archive match...');
+        try {
+          const res = await fetch('/api/judge', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'grade',
+              question: state.currentPrompt.question,
+              eraTag: state.currentPrompt.eraTag,
+              answer: raw
+            })
+          });
+          const result = await res.json();
+          if (!res.ok || result.error) throw new Error(result.error || 'Grading error');
+
+          if (result.valid) {
+            const pts = Number(result.points) || 150;
+            state.depth += pts;
+            const isRelic = pts >= 850;
+            if (isRelic) {
+              state.relics += 1;
+              playRelicSound();
+            } else {
+              playTone(520, 'sine', 0.15);
+            }
+
+            addLogEntry({
+              valid: true,
+              isRelic,
+              answer: result.canonicalAnswer || raw,
+              tier: result.tier || 'ARCHIVED',
+              points: pts,
+              blurb: result.blurb || ''
+            });
+
+            state.history.push({ valid: true, pts, tier: result.tier });
+            updateEraTheme(true);
+          } else {
+            state.hearts -= 1;
+            playMissSound();
+            addLogEntry({
+              valid: false,
+              answer: raw,
+              tier: '404 NOT FOUND',
+              points: 0,
+              blurb: result.blurb || 'Could not verify that in the internet archives.'
+            });
+            state.history.push({ valid: false, pts: 0, tier: 'MISS' });
+          }
+
+          updateHUD();
+
+          if (state.hearts <= 0 || (state.mode === 'daily' && state.round >= state.maxRounds)) {
+            endGame();
+          } else {
+            state.round += 1;
+            updateHUD();
+            await fetchNextPrompt();
+          }
+        } catch (err) {
+          alert('Judge error: ' + err.message);
+          setLoading(false, 'Error');
+        }
+      }
+
+      async function skipPrompt() {
+        if (state.busy) return;
+        state.hearts -= 1;
+        playMissSound();
+        addLogEntry({
+          valid: false,
+          answer: 'SKIPPED ARCHIVE',
+          tier: 'SIGNAL LOST',
+          points: 0,
+          blurb: 'Skipped prompt (-1 ❤️).'
+        });
+        state.history.push({ valid: false, pts: 0, tier: 'SKIP' });
+        updateHUD();
+
+        if (state.hearts <= 0 || (state.mode === 'daily' && state.round >= state.maxRounds)) {
+          endGame();
+        } else {
+          state.round += 1;
+          updateHUD();
+          await fetchNextPrompt();
+        }
+      }
+
+      function addLogEntry({ valid, isRelic, answer, tier, points, blurb }) {
+        const log = document.getElementById('diveLog');
+        const div = document.createElement('div');
+        div.className = `log-entry ${valid ? (isRelic ? 'relic' : '') : 'miss'}`;
+        div.innerHTML = `
+          <div class="log-header">
+            <span>${valid ? (isRelic ? '🏺' : '✅') : '❌'} ${answer}</span>
+            <span>${valid ? `${tier} (+${points}m)` : tier}</span>
+          </div>
+          <div style="opacity:0.85;">${blurb}</div>
+        `;
+        log.prepend(div);
+      }
+
+      function setLoading(isBusy, statusText) {
+        state.busy = isBusy;
+        document.getElementById('submitBtn').disabled = isBusy;
+        document.getElementById('skipBtn').disabled = isBusy;
+        document.getElementById('answerInput').disabled = isBusy;
+        document.getElementById('submitBtn').textContent = isBusy ? 'JUDGING...' : 'DIVE!';
+        document.getElementById('statusLeft').textContent = statusText;
+      }
+
+      function endGame() {
+        setLoading(false, 'Session Terminated');
+        document.getElementById('gameView').style.display = 'none';
+        document.getElementById('gameOverView').style.display = 'block';
+
+        const finalEra = ERAS.find(e => e.id === state.currentEraId) || ERAS[0];
+        document.getElementById('finalSummary').textContent =
+          `Final Depth: ${state.depth.toLocaleString()}m | Era Reached: ${finalEra.name} | Relics: ${state.relics}`;
+
+        const grid = state.history
+          .map(h => (!h.valid ? '🟥' : h.pts >= 850 ? '🟨' : h.pts >= 500 ? '🟪' : '🟦'))
+          .join('');
+
+        const shareText =
+          `🌐 WAYBACK ABYSS (${state.mode.toUpperCase()})\n` +
+          `📉 Depth: ${state.depth.toLocaleString()}m (${finalEra.name})\n` +
+          `🏺 Relics: ${state.relics}\n` +
+          `🧭 Log: ${grid}\n` +
+          `Play at: ${window.location.origin}`;
+
+        document.getElementById('shareTextBox').textContent = shareText;
+      }
+
+      function copyShareLog() {
+        const text = document.getElementById('shareTextBox').textContent;
+        navigator.clipboard.writeText(text);
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = '✅ COPIED!';
+        setTimeout(() => { btn.textContent = '📋 COPY DIVE LOG'; }, 2000);
+      }
+
+      // Attach all button & keyboard listeners cleanly
+      document.getElementById('startDailyBtn').addEventListener('click', () => startGame('daily'));
+      document.getElementById('startEndlessBtn').addEventListener('click', () => startGame('endless'));
+      document.getElementById('submitBtn').addEventListener('click', submitAnswer);
+      document.getElementById('skipBtn').addEventListener('click', skipPrompt);
+      document.getElementById('soundToggle').addEventListener('click', toggleSound);
+      document.getElementById('homeBtn').addEventListener('click', returnToHome);
+      document.getElementById('closeBtn').addEventListener('click', returnToHome);
+      document.getElementById('copyBtn').addEventListener('click', copyShareLog);
+      document.getElementById('newDiveBtn').addEventListener('click', returnToHome);
+      document.getElementById('answerInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') submitAnswer();
+      });
+    });
+  </script>
+</body>
+</html>
